@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الفترة الثانية التفاعلي – الصف الثالث المتوسط</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:#e8f6ee;color:#12332a;font-weight:700;font-size:20px;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:10px 12px 40px}
+header{background:linear-gradient(135deg,#0c8f5b,#10b36e);color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #086b44}
+header .num{background:#fff;color:#0c8f5b;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;flex:none}
+header h1{font-size:26px;margin:0;font-weight:900}
+header small{display:block;font-size:15px;opacity:.95;font-weight:700}
+.bar{height:14px;background:#cfe9db;border-radius:8px;margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#f5a300;width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:17px;color:#2a5a49}
+.card{background:#fff;border-radius:18px;padding:16px;margin-top:10px;box-shadow:0 3px 0 #bfe0cf}
+.head{display:inline-block;background:#fff3d1;color:#8a5a00;border-radius:10px;padding:2px 12px;font-size:16px;margin-bottom:6px}
+.qn{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#c0392b;color:#fff;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin-left:8px;vertical-align:middle}
+.qt{font-size:22px;font-weight:800}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:900}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.g{grid-template-columns:1fr 1fr}
+.opt{border:3px solid #9fd3b9;background:#f6fffa;border-radius:14px;padding:10px 12px;font:inherit;font-size:24px;font-weight:900;color:#12332a;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.opt:active{transform:scale(.98)}
+.opt .l{background:#0c8f5b;color:#fff;border-radius:8px;min-width:30px;height:30px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.opt.ok{background:#c9f5d9;border-color:#13a45f}
+.opt.bad{background:#ffd9d4;border-color:#d93a2b}
+.opt.dis{pointer-events:none}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:20px}
+.fb.ok{background:#c9f5d9;border:3px solid #13a45f}
+.fb.bad{background:#ffe3df;border:3px solid #d93a2b}
+.fb b.t{display:block;font-size:24px;font-weight:900;margin-bottom:4px}
+.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;background:#f5a300;color:#3b2600;font:inherit;font-size:24px;font-weight:900;padding:12px;box-shadow:0 4px 0 #b97800;cursor:pointer}
+.btn.green{background:#10b36e;color:#fff;box-shadow:0 4px 0 #086b44}
+.btn.ghost{background:#fff;color:#0c8f5b;border:3px solid #0c8f5b;box-shadow:none}
+table.t{border-collapse:collapse;margin:8px auto;font-size:22px}
+table.t td,table.t th{border:2px solid #0c8f5b;padding:4px 14px;text-align:center}
+table.t th{background:#10b36e;color:#fff}
+input.name{width:100%;font:inherit;font-size:22px;padding:10px;border:3px solid #9fd3b9;border-radius:12px;margin-top:8px}
+svg{max-width:100%;height:auto}
+.big{font-size:56px;font-weight:900;color:#0c8f5b;text-align:center}
+.fig{text-align:center;margin-top:8px}
+.tag{font-size:15px;color:#5b7f70}
+.mini{font-size:16px;color:#2a5a49}
+.stars{font-size:40px;text-align:center}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 4px;font-size:.9em}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:2px solid currentColor}.opts.g2{grid-template-columns:1fr 1fr}.sol{background:#fff3d1;border-radius:10px;padding:6px 10px;margin-top:6px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="num">٢</div><div><h1>اختبار الفترة الثانية</h1><small>المتباينات الخطية والمستقيمات · الصف الثالث المتوسط · معلم المادة: عبدالرحمن الغزالي</small></div></header>
+<div id="app"></div>
+</div>
+<script>
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]).replace(/-/g,'−');
+const E=s=>'<span class="eq">'+s.replace(/[سصنل]/g,'\u200E$&\u200E')+'</span>';
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+// number line: shade {from,to,fc,tc} from/to may be null (arrow)
+function NL(sh,lo=-5,hi=6){
+  const W=330,H=70,P=18,u=(W-2*P)/(hi-lo),X=v=>P+(v-lo)*u,y=30;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr"><line x1="${P-8}" y1="${y}" x2="${W-P+8}" y2="${y}" stroke="#333" stroke-width="2.5"/><path d="M${P-8} ${y} l8 -5 v10z M${W-P+8} ${y} l-8 -5 v10z" fill="#333"/>`;
+  for(let v=lo;v<=hi;v++){s+=`<line x1="${X(v)}" y1="${y-6}" x2="${X(v)}" y2="${y+6}" stroke="#333" stroke-width="2"/><text x="${X(v)}" y="${y+24}" font-size="14" font-weight="800" text-anchor="middle" fill="#12332a">${'\u2066'+ar(v)+'\u2069'}</text>`}
+  const a=sh.from===null?P-8:X(sh.from),b=sh.to===null?W-P+8:X(sh.to);
+  s+=`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="#e8590c" stroke-width="6" stroke-linecap="round"/>`;
+  if(sh.from!==null)s+=`<circle cx="${a}" cy="${y}" r="7" fill="${sh.fc?'#e8590c':'#fff'}" stroke="#e8590c" stroke-width="3"/>`;
+  if(sh.to!==null)s+=`<circle cx="${b}" cy="${y}" r="7" fill="${sh.tc?'#e8590c':'#fff'}" stroke="#e8590c" stroke-width="3"/>`;
+  return `<div class="fig">${s}</svg></div>`;
+}
+const TF=['صح ✓','خطأ ✗'];
+const T1='اختر الإجابة الصحيحة',TT='ضع علامة صح أو خطأ';
+// c = index of correct option; opts already html
+const Q=[
+// ===== ميل المستقيم ومعادلته =====
+{h:'ميل المستقيم',t:'ما الميل في معادلة المستقيم '+E('ص = −٣س + ٤')+' ؟',opts:[E('٣'),E('−٣'),E('٤'),E('−٤')],c:1,ex:'المعادلة على صورة '+E('ص = م س + ب')+' والميل م هو العدد الذي أمام س. هنا الميل '+E('−٣')},
+{h:'ميل المستقيم',t:'ما ميل المستقيم العمودي على مستقيم ميله '+E(F('٢','٣'))+' ؟',opts:[E(F('٢','٣')),E(F('٣','٢')),E('−'+F('٢','٣')),E('−'+F('٣','٢'))],c:3,ex:'ميل العمودي: نقلب الكسر ونغيّر الإشارة.<br>'+'الميل الجديد: '+E('−'+F('٣','٢'))},
+{h:'ميل المستقيم',t:'ما ميل المستقيم العمودي على المستقيم '+E('ص = ٢س + ٣')+' ؟',opts:[E('−'+F('١','٢')),E(F('٣','٢')),E(F('١','٢')),E('−'+F('٢','٣'))],c:0,ex:'ميل المستقيم المعطى هو ٢ (العدد أمام س). ميل العمودي: نقلب ثم نغيّر الإشارة: '+E('−'+F('١','٢'))},
+{h:'معادلة المستقيم',t:'ما معادلة المستقيم الأفقي المار بالنقطة '+E('(−٣ ، ٢)')+' ؟',opts:[E('س = ٢'),E('ص = −٣'),E('ص = ٢'),E('س = −٣')],c:2,ex:'المستقيم الأفقي معادلته '+E('ص = عدد ثابت')+' وهذا العدد هو ص في النقطة، أي ٢. فالمعادلة '+E('ص = ٢')},
+{h:'معادلة المستقيم',t:'ما معادلة المستقيم المار بالنقطة '+E('(٢ ، ٥)')+' وميله ٢ بصيغة الميل والمقطع؟',opts:[E('ص = ٢س + ١'),E('ص = ٢س + ٥'),E('ص = ٥س + ٢'),E('ص = ٢س − ١')],c:0,ex:'نكتب '+E('ص = ٢س + ب')+' ونعوّض النقطة (٢ ، ٥):<br>'+E('٥ = ٢ × ٢ + ب')+' ← '+E('٥ = ٤ + ب')+' ← '+E('ب = ١')+'<br>المعادلة: '+E('ص = ٢س + ١')},
+{h:'معادلة المستقيم',t:'اكتب بصيغة الميل والمقطع معادلة المستقيم المار بالنقطة '+E('(٢ ، −٥)')+' وميله ٤.',opts:[E('ص = ٤س + ١٣'),E('ص = ٤س − ١٣'),E('ص = ١٣س + ٤'),E('ص = ٢س + ٤')],c:1,ex:'نكتب '+E('ص = ٤س + ب')+' ونعوّض (٢ ، −٥):<br>'+E('−٥ = ٤ × ٢ + ب')+' ← '+E('−٥ = ٨ + ب')+' ← '+E('ب = −١٣')+'<br>المعادلة: '+E('ص = ٤س − ١٣')},
+{h:'معادلة المستقيم',t:'اكتب بصيغة الميل والمقطع معادلة المستقيم الذي ميله ٣ ومقطعه الصادي −٤.',opts:[E('ص = ٣س + ٤'),E('ص = ٤س − ٣'),E('ص = ٣س − ٤'),E('ص = ٤س + ٣')],c:2,ex:'الصيغة '+E('ص = م س + ب')+' حيث م الميل و ب المقطع الصادي. م = ٣ و ب = −٤، فالمعادلة '+E('ص = ٣س − ٤')},
+{h:'معادلة المستقيم',t:'اكتب بصيغة الميل والمقطع معادلة المستقيم الذي ميله −٢ ويمرّ بالنقطة '+E('(٣ ، ١)')+' .',opts:[E('ص = −٢س + ١'),E('ص = ٢س + ٧'),E('ص = −٢س − ٥'),E('ص = −٢س + ٧')],c:3,ex:'نكتب '+E('ص = −٢س + ب')+' ونعوّض (٣ ، ١):<br>'+E('١ = −٢ × ٣ + ب')+' ← '+E('١ = −٦ + ب')+' ← '+E('ب = ٧')+'<br>المعادلة: '+E('ص = −٢س + ٧')},
+{h:'معادلة المستقيم',t:'اكتب معادلة المستقيم المار بالنقطة '+E('(−٢ ، ١)')+' وميله ٦ بصيغة الميل ونقطة.',opts:[E('ص + ١ = ٦(س − ٢)'),E('ص − ١ = ٦(س + ٢)'),E('ص − ١ = ٦(س − ٢)'),E('ص − ٦ = ١(س + ٢)')],c:1,ex:'صيغة الميل ونقطة: '+E('ص − ص١ = م(س − س١)')+'<br>م = ٦ ، س١ = −٢ ، ص١ = ١<br>'+E('ص − ١ = ٦(س − (−٢))')+' أي '+E('ص − ١ = ٦(س + ٢)')},
+{h:'مسألة كلامية (١)',t:'رسم اشتراك ٨ ريالات، وتُضاف ٣ ريالات لكل زيارة. ما التكلفة ص بعد س زيارات؟',opts:[E('ص = ٨س + ٣'),E('ص = ٣س + ٨'),E('ص = ٣س'),E('ص = ٨س')],c:1,ex:'٣ ريالات لكل زيارة ← '+E('٣س')+' (هذا هو الميل). ورسم الاشتراك ٨ يُدفع مرة واحدة (هذا هو المقطع).<br>'+E('ص = ٣س + ٨')},
+// ===== صح / خطأ =====
+{h:TT,t:'المستقيمان '+E('ص = ٤س + ٢')+' و '+E('ص = ٤س − ٥')+' متوازيان.',opts:TF,g:1,c:0,ex:'ميل كل منهما ٤، وهما مختلفان في المقطع. المستقيمان اللذان لهما نفس الميل متوازيان. ✓ صح'},
+{h:TT,t:'المستقيم '+E('ص − ٣ = ٢(س − ١)')+' يمرّ بالنقطة '+E('(١ ، ٣)')+' .',opts:TF,g:1,c:0,ex:'صيغة الميل ونقطة '+E('ص − ص١ = م(س − س١)')+' تعني أن النقطة (س١ ، ص١) = (١ ، ٣) تقع على المستقيم. ✓ صح'},
+{h:TT,t:'المستقيمان اللذان ميلاهما ٢ و −٢ متعامدان.',opts:TF,g:1,c:1,ex:'يتعامد المستقيمان إذا كان حاصل ضرب ميليهما = −١.<br>'+E('٢ × (−٢) = −٤')+' وليس −١. ✗ خطأ'},
+{h:TT,t:'المستقيمان الواقعان في المستوى نفسه ولا يتقاطعان يُسمّيان متوازيين.',opts:TF,g:1,c:0,ex:'هذا تعريف المستقيمين المتوازيين. ✓ صح'},
+{h:TT,t:'ميل المستقيم الموازي للمستقيم '+E('ص = −٣س + ٥')+' هو −٣.',opts:TF,g:1,c:0,ex:'المستقيمان المتوازيان لهما نفس الميل، وميل المعطى −٣. ✓ صح'},
+{h:TT,t:'يكون المستقيمان غير الرأسيين متعامدين إذا كان حاصل ضرب ميليهما = ١.',opts:TF,g:1,c:1,ex:'حاصل ضرب الميلين للمتعامدين = −١ وليس ١. ✗ خطأ'},
+{h:TT,t:'يُستخدم الرمز ≥ للدلالة على عبارة «على الأكثر» أو «لا يزيد على».',opts:TF,g:1,c:1,ex:'الرمز ≥ معناه «أكبر من أو يساوي» أي «على الأقل» أو «لا يقل عن».<br>«على الأكثر» تُكتب ≤ . ✗ خطأ'},
+{h:TT,t:'تتغيّر إشارة المتباينة إذا قُسم طرفاها على عدد موجب.',opts:TF,g:1,c:1,ex:'الإشارة تنعكس فقط عند الضرب أو القسمة على عدد سالب. القسمة على عدد موجب لا تغيّرها. ✗ خطأ'},
+{h:TT,t:'مجموعة حل المتباينة '+E('|س| < −١')+' هي المجموعة الخالية.',opts:TF,g:1,c:0,ex:'القيمة المطلقة دائمًا أكبر من أو تساوي صفرًا، فلا يمكن أن تكون أصغر من −١. لا يوجد حل. ✓ صح'},
+// ===== قراءة خط الأعداد =====
+{h:'التمثيل على خط الأعداد',fig:NL({from:null,to:2,tc:1}),t:'ما المتباينة التي يمثّلها خط الأعداد المجاور؟',opts:[E('س ≥ ٢'),E('س > ٢'),E('س ≤ ٢'),E('س < ٢')],c:2,ex:'النقطة عند ٢ ممتلئة، فالعدد ٢ داخل الحل (يساوي). والتظليل نحو اليسار، أي الأعداد الأصغر.<br>'+E('س ≤ ٢')},
+{h:'التمثيل على خط الأعداد',fig:NL({from:null,to:3,tc:1},-4,5),t:'المتباينة التي تعبّر عن التمثيل التالي هي:',opts:[E('س > ٣'),E('س < ٣'),E('س ≥ ٣'),E('س ≤ ٣')],c:3,ex:'النقطة عند ٣ ممتلئة (يساوي)، والتظليل نحو اليسار (أصغر).<br>'+E('س ≤ ٣')},
+{h:'التمثيل على خط الأعداد',fig:NL({from:-2,to:4,fc:1,tc:1},-3,6),t:'أيّ المتباينات الآتية حلّها مبيّن في التمثيل البياني المجاور؟',opts:[E('|س − ١| ≥ ٣'),E('|س − ٣| ≤ ١'),E('|س − ١| ≤ ٣'),E('|س + ١| ≤ ٣')],c:2,ex:'الحل من −٢ إلى ٤ وبينهما تظليل، فهي ≤ . منتصف −٢ و ٤ هو ١ ، والبعد عن المنتصف ٣ .<br>'+E('|س − ١| ≤ ٣')},
+// ===== حل المتباينات =====
+{h:T1+': حلّ المتباينة',t:E('س + ٧ < ١١'),opts:[E('س > ٤'),E('س < ١٨'),E('س > ١٨'),E('س < ٤')],c:3,ex:'نطرح ٧ من الطرفين:<br>'+E('س < ١١ − ٧')+' ← '+E('س < ٤')},
+{h:T1+': حلّ المتباينة',t:E('ن + ٤ < ٩'),opts:[E('ن < ٥'),E('ن < ٤'),E('ن > ٥'),E('ن < ١٣')],c:0,ex:'نطرح ٤ من الطرفين:<br>'+E('ن < ٩ − ٤')+' ← '+E('ن < ٥')},
+{h:T1+': حلّ المتباينة',t:E('−٣ن ≤ ١٢'),opts:[E('ن ≤ −٤'),E('ن ≥ ٤'),E('ن ≥ −٤'),E('ن ≤ ٤')],c:2,ex:'نقسم الطرفين على −٣. القسمة على عدد سالب تعكس الإشارة:<br>'+E('ن ≥ ١٢ ÷ (−٣)')+' ← '+E('ن ≥ −٤')},
+{h:T1+': حلّ المتباينة',t:E('٤س − ٢ < ١٤'),opts:[E('س < ٣'),E('س > ٤'),E('س < ٤'),E('س < ٥')],c:2,ex:'أولًا نجمع ٢ للطرفين: '+E('٤س < ١٦')+'<br>ثم نقسم على ٤ (عدد موجب، فلا تنعكس الإشارة): '+E('س < ٤')},
+{h:T1+': حلّ المتباينة',t:E('−'+F('٤','٣')+' ل ≤ ٨'),opts:[E('ل ≤ −٦'),E('ل ≥ −٦'),E('ل ≥ ٦'),E('ل ≤ ٦')],c:1,ex:'نضرب الطرفين في '+E('−'+F('٣','٤'))+' (عدد سالب، فتنعكس الإشارة):<br>'+E('ل ≥ ٨ × (−'+F('٣','٤')+')')+' ← '+E('ل ≥ −٦')},
+{h:T1+': حلّ المتباينة',t:E('−١ < س + ٢ < ٣'),opts:[E('٣ < س < ١'),E('−٣ < س < ١'),E('−١ < س < ٣'),E('١ < س < ٥')],c:1,ex:'نطرح ٢ من الأطراف الثلاثة:<br>'+E('−١ − ٢ < س < ٣ − ٢')+' ← '+E('−٣ < س < ١')},
+{h:T1+': حلّ المتباينة',t:E('١ < س + ٢ ≤ ٥'),opts:[E('−١ ≥ س > ٣'),E('−١ < س ≤ ٣'),E('٣ < س ≤ ٧'),E('−١ > س > ٣')],c:1,ex:'نطرح ٢ من الأطراف الثلاثة:<br>'+E('١ − ٢ < س ≤ ٥ − ٢')+' ← '+E('−١ < س ≤ ٣')},
+{h:T1+': حلّ المتباينة المركّبة',t:E('س − ٢ < −٤')+' &nbsp;أو&nbsp; '+E('س − ٢ ≥ ٣'),opts:[E('س < −٢ أو س ≥ ٥'),E('س > −٢ أو س ≤ ٥'),E('س < −٦ أو س ≥ ١'),E('−٢ < س ≤ ٥')],c:0,ex:'نجمع ٢ لطرفي كل متباينة:<br>'+E('س < −٤ + ٢ = −٢')+' &nbsp;أو&nbsp; '+E('س ≥ ٣ + ٢ = ٥')},
+{h:T1+': حلّ المتباينة',t:E('|س − ١| ≤ ٣'),opts:[E('{س | −٢ ≤ س ≤ ٤}'),E('{س | س ≤ −٢ أو س ≥ ٤}'),E('{س | −٤ ≤ س ≤ ٢}'),E('{س | ٣ ≤ س ≤ ٤}')],c:0,ex:'القيمة المطلقة ≤ ٣ معناها: '+E('−٣ ≤ س − ١ ≤ ٣')+'<br>نجمع ١ للأطراف: '+E('−٢ ≤ س ≤ ٤')},
+// ===== كتابة متباينة =====
+{h:T1+': اكتب المتباينة',t:'المتباينة التي تعبّر عن «ناتج جمع عدد و ٢ أصغر من ٦» هي:',opts:[E('س + ٢ > ٦'),E('س + ٦ > ٢'),E('س + ٢ < ٦'),E('س + ٦ < ٢')],c:2,ex:'العدد س، وناتج جمعه مع ٢ هو '+E('س + ٢')+' وهو أصغر من ٦: '+E('س + ٢ < ٦')},
+{h:T1+': اكتب المتباينة',t:'أيّ متباينة تعني أن «عددًا زائد ٤ لا يقلّ عن ١٠» ؟',opts:[E('س + ٤ ≤ ١٠'),E('س + ٤ > ١٠'),E('س + ٤ < ١٠'),E('س + ٤ ≥ ١٠')],c:3,ex:'«لا يقلّ عن ١٠» معناها: ١٠ أو أكثر، أي ≥ .<br>'+E('س + ٤ ≥ ١٠')},
+{h:'مسألة كلامية (٢)',t:'ناتج جمع عدد و ٣ يقلّ عن مثليه. اكتب المتباينة وحلّها.',parts:[
+ {p:'١) اختر المتباينة (العدد = س):',opts:[E('س + ٣ < ٢س'),E('س + ٣ > ٢س'),E('٣س < س + ٢'),E('س − ٣ < ٢س')],c:0,ex:'ناتج الجمع: '+E('س + ٣')+' ، ومثلاه: '+E('٢س')+' . «يقلّ عن» أي أصغر: '+E('س + ٣ < ٢س')},
+ {p:'٢) ما حلّها؟',opts:[E('س < ٣'),E('س > ٣'),E('س > ١'),E('س < ١')],c:1,ex:'نطرح س من الطرفين: '+E('٣ < س')+' أي '+E('س > ٣')}]},
+{h:T1+': اكتب المتباينة',t:'أيّ المتباينات الآتية تعبّر عن «عددًا زائد ٤ لا يقلّ عن ١٠»؟ (راجع السؤال السابق إن احتجت)',skip:1}
+];
+Q.pop();
+const N=Q.length,KEY='mid3_p2_v1';
+const app=document.getElementById('app');
+let S=load()||{name:'',res:{}};
+let queue=[],qi=0,pi=0,partOk=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function home(){
+  const done=Object.keys(S.res).length;
+  app.innerHTML=`<div class="card"><div class="qt">أهلًا بك! هذا اختبار تفاعلي على المتباينات الخطية والمستقيمات (${ar(N)} سؤالًا).</div>
+  <p class="mini" style="font-size:18px">اختر الإجابة وستعرف فورًا هل هي صحيحة، ثم ترى الحلّ بخطوات بسيطة. تقدّمك يُحفظ في جهازك.</p>
+  <input class="name" id="nm" placeholder="اكتب اسمك هنا" value="${S.name||''}">
+  <button class="btn green" id="go">${done?'أكمل من حيث توقفت':'ابدأ الاختبار'}</button>
+  ${done?'<button class="btn ghost" id="rs">ابدأ من جديد</button>':''}</div>`;
+  document.getElementById('go').onclick=()=>{S.name=document.getElementById('nm').value.trim();save();start()};
+  if(done)document.getElementById('rs').onclick=()=>{if(confirm('هل تريد مسح نتيجتك والبدء من جديد؟')){S={name:document.getElementById('nm').value.trim(),res:{}};save();home()}};
+}
+function start(){queue=[];for(let i=0;i<N;i++)if(!(i in S.res))queue.push(i);if(!queue.length){finish();return}qi=0;show()}
+function show(){pi=0;partOk=[];renderPart()}
+function renderPart(){
+  const i=queue[qi],q=Q[i],p=q.parts?q.parts[pi]:q;
+  const answered=Object.keys(S.res).length,pct=Math.round(answered/N*100),letters=['أ','ب','ج','د'];
+  let h=`<div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>السؤال ${ar(i+1)} من ${ar(N)}</span><span>أُنجز: ${ar(answered)}</span></div>
+  <div class="card"><div class="head">${q.h}</div>`;
+  h+=`<div class="qt"><span class="qn">${ar(i+1)}</span>${q.t}</div>`;
+  if(q.fig)h+=q.fig;
+  if(p.p)h+=`<div class="qt" style="margin-top:8px">${p.p}</div>`;
+  const g=p.g||q.g;
+  h+=`<div class="opts ${g?'g2':''}" id="opts">`;
+  p.opts.forEach((o,k)=>{h+=`<button class="opt" data-k="${k}">${g?'':`<span class="l">${letters[k]}</span>`}${o}</button>`});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+}
+function choose(k){
+  const i=queue[qi],q=Q[i],p=q.parts?q.parts[pi]:q,ok=k===p.c;partOk.push(ok);
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.classList.add('dis');if(j===p.c)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
+  const last=!q.parts||pi===q.parts.length-1;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b class="t">${ok?'✅ أحسنت! إجابة صحيحة':'❌ ليست صحيحة، لا بأس'}</b>${p.ex}</div><button class="btn" id="nx">${last?(qi===queue.length-1?'عرض النتيجة':'السؤال التالي'):'الخطوة التالية'}</button>`;
+  document.getElementById('nx').onclick=()=>{
+    if(!last){pi++;renderPart();return}
+    S.res[i]=partOk.every(Boolean)?1:0;save();
+    if(qi===queue.length-1)finish();else{qi++;show()}
+  };
+  document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function finish(){
+  const sc=Object.values(S.res).filter(v=>v===1).length;
+  const wrong=Object.keys(S.res).filter(k=>S.res[k]===0).map(Number);
+  const pct=Math.round(sc/N*100);
+  const msg=pct>=90?'ممتاز! أنت بطل المتباينات والمستقيمات 🏆':pct>=75?'عمل رائع! استمر 👏':pct>=50?'جيد، وبقليل من المراجعة ستصل للامتياز 💪':'لا تقلق، راجع أخطاءك وأعد المحاولة، وستتحسن 🌱';
+  app.innerHTML=`<div class="card"><div class="stars">${pct>=75?'⭐⭐⭐':pct>=50?'⭐⭐':'⭐'}</div>
+  <div class="qt" style="text-align:center">${S.name?'أحسنت يا '+S.name+'!':'انتهى الاختبار!'}</div>
+  <div class="big">${ar(sc)} / ${ar(N)}</div><div class="qt" style="text-align:center">${ar(pct)}٪</div>
+  <p class="qt" style="text-align:center">${msg}</p>
+  <p class="mini" style="text-align:center;font-size:18px">شكرًا لك على إكمال الاختبار.<br>معلم المادة: عبدالرحمن الغزالي</p>
+  ${wrong.length?`<button class="btn green" id="rv">راجع أخطائي (${ar(wrong.length)})</button>`:''}
+  <button class="btn ghost" id="rs2">ابدأ من جديد</button></div>`;
+  if(wrong.length)document.getElementById('rv').onclick=()=>{queue=wrong.slice();qi=0;wrong.forEach(k=>delete S.res[k]);save();show()};
+  document.getElementById('rs2').onclick=()=>{S.res={};save();home()};
+}
+home();
+</script>
+</body>
+</html>
